@@ -34,16 +34,19 @@ svg { flex-shrink: 0; }
 @media (min-width: 1024px) { .lead { font-size: 1.25rem; } }
 
 /* ---------- Wordmark (§1) ---------- */
-.brand { display: inline-flex; flex-direction: column; text-decoration: none; line-height: 1; }
+.brand { display: inline-flex; align-items: center; gap: 0.5rem; text-decoration: none; line-height: 1; }
+.brand-logo { width: 2.25rem; height: 2.25rem; object-fit: contain; flex-shrink: 0; border-radius: var(--radius-sm); filter: drop-shadow(0 2px 6px rgb(255 94 58 / 0.25)); }
+.brand-text { display: inline-flex; flex-direction: column; }
 .wordmark { display: inline-flex; align-items: baseline; font-size: 1.25rem; font-weight: 800; letter-spacing: -0.02em; color: var(--wordmark-main); }
 .wordmark .buzz { font-family: var(--font-script); font-style: italic; font-weight: 700; font-size: 1.3em; letter-spacing: 0; padding-right: 0.06em; background: var(--wordmark-buzz); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .tagline { margin-top: 0.25rem; font-size: 0.5625rem; font-weight: 900; letter-spacing: 0.12em; text-transform: uppercase; color: var(--wordmark-tagline); }
+@media (min-width: 640px) { .brand { gap: 0.625rem; } .brand-logo { width: 2.5rem; height: 2.5rem; } }
 @media (forced-colors: active) { .wordmark .buzz { background: none; color: CanvasText; } }
 
 /* ---------- Header (§4) ---------- */
 .site-header { position: sticky; top: 0; z-index: 50; height: var(--header-height); border-bottom: 1px solid var(--border-color); background: hsl(var(--background) / 0.95); backdrop-filter: blur(4px); }
 .header-bar { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-sm); padding-inline: var(--gutter); }
-.nav-list { list-style: none; padding: 0; display: flex; gap: var(--spacing-lg); }
+.nav-list { list-style: none; padding: 0; display: flex; gap: clamp(0.875rem, 2vw, var(--spacing-lg)); }
 .nav-list a { font-size: var(--text-sm); font-weight: 500; color: var(--text-muted-color); text-decoration: none; padding-block: var(--spacing-xs); display: inline-block; }
 .nav-list a:hover, .nav-list a[aria-current="page"] { color: var(--text-color); }
 .nav-list a[aria-current="page"] { text-decoration: underline; text-decoration-color: var(--primary-color); text-decoration-thickness: 2px; text-underline-offset: 6px; }
@@ -66,7 +69,7 @@ svg { flex-shrink: 0; }
   .js .nav-list { flex-direction: column; gap: 0; }
   .js .nav-list a { display: block; padding-block: var(--spacing-sm); }
 }
-@media (max-width: 379px) { .wordmark { font-size: 1.05rem; } .tagline { display: none; } .header-actions { gap: 0.25rem; } .header-bar { gap: var(--spacing-xs); padding-inline: 0.75rem; } }
+@media (max-width: 379px) { .brand-logo { width: 1.875rem; height: 1.875rem; } .wordmark { font-size: 1.05rem; } .tagline { display: none; } .header-actions { gap: 0.25rem; } .header-bar { gap: var(--spacing-xs); padding-inline: 0.75rem; } }
 
 /* ---------- Buttons and links (§5) ---------- */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.625rem; border-radius: var(--radius-md); padding: 0.875rem 1.5rem; font-size: var(--text-sm); font-weight: 600; line-height: 1.25; text-decoration: none; transition: all var(--transition-card); }
